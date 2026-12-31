@@ -17,6 +17,7 @@ export interface Badge {
 export interface User {
   id: string;
   name: string;
+  email?: string;
   avatarUrl: string;
   role: UserRole;
   level: number;
@@ -46,4 +47,36 @@ export interface Project {
   bpm: number;
   likes: number;
   createdAt: string;
+}
+
+/** Reto o evento comunitario Code Jam. */
+export interface CodeJam {
+  id: string;
+  title: string;
+  description: string;
+  theme?: string;
+  status?: 'active' | 'upcoming' | 'finished';
+  endsAt?: string;
+  participantsCount?: number;
+}
+
+/** Entrada del ranking general o de creadores. */
+export interface RankingEntry {
+  userId: string;
+  username: string;
+  xp?: number;
+  level?: number;
+  likesCount?: number;
+  projectsCount?: number;
+  rank?: number;
+}
+
+/** Preset educativo sugerido por el Asistente IA del Estudio. */
+export interface AssistantPresetItem {
+  id: string;
+  title: string;
+  description: string;
+  bpm: number;
+  code: string;
+  tag: string;
 }
