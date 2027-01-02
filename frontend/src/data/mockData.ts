@@ -1,4 +1,13 @@
-import type { Badge, Project, Tutorial, User, UserRole } from '../types';
+import type {
+  AssistantPresetItem,
+  Badge,
+  CodeJam,
+  Project,
+  RankingEntry,
+  Tutorial,
+  User,
+  UserRole,
+} from '../types';
 
 export const mockBadges: Badge[] = [
   {
@@ -37,6 +46,7 @@ export const mockGuestUser: User = {
 export const mockUser: User = {
   id: 'usr-01',
   name: 'Alex Nova',
+  email: 'alex.nova@codevibe.dev',
   avatarUrl: 'https://api.dicebear.com/9.x/bottts-neutral/svg?seed=AlexNova',
   role: 'user',
   level: 4,
@@ -48,6 +58,7 @@ export const mockUser: User = {
 export const mockAdminUser: User = {
   id: 'usr-admin',
   name: 'Sofía Vega',
+  email: 'sofia.vega@codevibe.dev',
   avatarUrl: 'https://api.dicebear.com/9.x/bottts-neutral/svg?seed=SofiaAdmin',
   role: 'admin',
   level: 10,
@@ -151,5 +162,218 @@ export const mockProjects: Project[] = [
     bpm: 134,
     likes: 57,
     createdAt: '2026-12-11T23:05:00Z',
+  },
+];
+
+export const mockCodeJams: CodeJam[] = [
+  {
+    id: 'jam-01',
+    title: 'Neon Synthwave Challenge',
+    description:
+      'Compón un patrón retro-futurista entre 115 y 130 BPM combinando bajos sawtooth con percusión electrónica.',
+    theme: 'Synthwave & 80s',
+    status: 'active',
+    endsAt: '2027-01-15T23:59:00Z',
+    participantsCount: 18,
+  },
+  {
+    id: 'jam-02',
+    title: 'Midnight Lo-Fi Session',
+    description:
+      'Crea un beat relajado por debajo de 95 BPM usando acordes suaves en onda sine o triangle.',
+    theme: 'Lo-Fi Chill',
+    status: 'active',
+    endsAt: '2027-01-22T23:59:00Z',
+    participantsCount: 11,
+  },
+  {
+    id: 'jam-03',
+    title: 'Acid Bassline Sprint',
+    description:
+      'Edición anterior enfocada en líneas de bajo ácidas y patrones rítmicos de pista.',
+    theme: 'Acid & Polyrhythm',
+    status: 'finished',
+    endsAt: '2026-12-20T23:59:00Z',
+    participantsCount: 24,
+  },
+];
+
+export const mockRanking: RankingEntry[] = [
+  {
+    userId: mockAdminUser.id,
+    username: mockAdminUser.name,
+    xp: 1920,
+    level: mockAdminUser.level,
+    rank: 1,
+  },
+  {
+    userId: 'usr-valeria',
+    username: 'ValeriaCode',
+    xp: 1480,
+    level: 7,
+    rank: 2,
+  },
+  {
+    userId: 'usr-luna',
+    username: 'LunaSynth',
+    xp: 1190,
+    level: 6,
+    rank: 3,
+  },
+  {
+    userId: mockUser.id,
+    username: mockUser.name,
+    xp: mockUser.xp,
+    level: mockUser.level,
+    rank: 4,
+  },
+];
+
+export const mockCreatorsRanking: RankingEntry[] = [...mockProjects]
+  .sort((a, b) => b.likes - a.likes)
+  .map((project, index) => ({
+    userId: project.authorId,
+    username: project.authorName,
+    likesCount: project.likes,
+    projectsCount: 1,
+    rank: index + 1,
+  }));
+
+export const mockAssistantPresets: AssistantPresetItem[] = [
+  {
+    id: 'preset-lofi',
+    title: 'Beat Lo-Fi 90 BPM',
+    tag: 'Chill · Sine',
+    description:
+      'Acordes cálidos con onda sine y percusión suave para sesiones relajadas.',
+    bpm: 90,
+    code: `// Beat Lo-Fi 90 BPM — Acordes cálidos
+stack(
+  sound("kick"),
+  sound("snare"),
+  sound("hihat"),
+  note("C4 Eb4 G4 Bb4 F3 Ab3 C4 Eb4").sound("sine")
+)`,
+  },
+  {
+    id: 'preset-synthwave',
+    title: 'Arpegio Synthwave',
+    tag: 'Retro · Sawtooth',
+    description:
+      'Arpegio brillante en escala menor con hi-hats en semicorcheas (hh*16).',
+    bpm: 118,
+    code: `// Arpegio Synthwave — Energía ochentera
+stack(
+  sound("kick"),
+  sound("snare"),
+  sound("hh*16"),
+  note("A2 C3 E3 G3 A3 E3 C3 E3").sound("sawtooth")
+)`,
+  },
+  {
+    id: 'preset-minimal-bass',
+    title: 'Bajo Minimalista',
+    tag: 'Club · Square',
+    description:
+      'Línea de bajo hipnótica con onda square y pulso firme para pista.',
+    bpm: 128,
+    code: `// Bajo Minimalista — Groove hipnótico
+stack(
+  sound("kick"),
+  sound("hihat"),
+  note("E2 E2 G2 E2 B1 D2 E2 G2").sound("square")
+)`,
+  },
+  {
+    id: 'preset-ambient-arp',
+    title: 'Textura Ambient Nocturna',
+    tag: 'Ambient · Triangle',
+    description:
+      'Melodía flotante con timbre triangle y pulso sutil sin caja agresiva.',
+    bpm: 82,
+    code: `// Textura Ambient Nocturna
+stack(
+  sound("kick"),
+  sound("hihat"),
+  note("D4 F#4 A4 C#5 A4 F#4").sound("triangle")
+)`,
+  },
+  {
+    id: 'preset-acoustic-guitar',
+    title: 'Riff de Guitarra Acústica',
+    tag: 'Guitar · Rim · Shaker',
+    description:
+      'Cuerda pulsada acústica realista con PluckSynth acompañada de rimshot y shaker suave.',
+    bpm: 108,
+    code: `// Riff de Guitarra Acústica — PluckSynth + percusión suave
+stack(
+  sound("kick"),
+  sound("rim"),
+  sound("shaker"),
+  note("e2 g2 a2 b2 e3 b2 a2 g2").sound("guitar")
+)`,
+  },
+  {
+    id: 'preset-electric-guitar',
+    title: 'Riff Guitarra Eléctrica',
+    tag: 'Electric Guitar · Rock',
+    description:
+      'Oscilador sawtooth pasando por Distortion, filtro de gabinete y Reverb sutil.',
+    bpm: 124,
+    code: `// Riff de guitarra eléctrica con distorsión y reverb
+stack(
+  sound("kick"),
+  sound("snare"),
+  sound("hh"),
+  note("e2 e2 g2 a2 b2 a2 g2 e2").sound("electric-guitar")
+)`,
+  },
+  {
+    id: 'preset-lofi-rhodes',
+    title: 'Lo-Fi Rhodes',
+    tag: 'Piano · OH · Shaker',
+    description:
+      'Acordes cálidos con piano eléctrico FM, open hi-hat (oh) y shaker.',
+    bpm: 88,
+    code: `// Lo-Fi Rhodes — Piano eléctrico cálido + oh + shaker
+stack(
+  sound("kick"),
+  sound("oh"),
+  sound("shaker"),
+  note("C4 Eb4 G4 Bb4 F3 Ab3 C4 Eb4").sound("piano")
+)`,
+  },
+  {
+    id: 'preset-darkwave-80s',
+    title: 'Synth-Pop Darkwave (114 BPM)',
+    tag: 'Darkwave · 80s Synth',
+    description:
+      'Patrón clásico estilo Depeche Mode combinando dm-bass, dm-lead, dm-strings y dm-snare.',
+    bpm: 114,
+    code: `// Synth-Pop Darkwave (114 BPM) — Estilo años 80
+stack(
+  sound("kick"),
+  sound("dm-snare"),
+  sound("hh*8"),
+  note("e2 e2 g2 a2 b1 d2 e2 e2").sound("dm-bass"),
+  note("b4 e5 d5 b4 g4 a4 b4 e5").sound("dm-lead"),
+  note("e3 g3 b3 e4").sound("dm-strings")
+)`,
+  },
+  {
+    id: 'preset-vocal-synth',
+    title: 'Intro Vocal Synth (116 BPM)',
+    tag: 'Vocal · Choir · Darkwave',
+    description:
+      'Intro synth-pop con coro de formantes (choir), voz hablada (speak), bajo darkwave y caja industrial.',
+    bpm: 116,
+    code: `// Intro Vocal Synth (116 BPM) — Coro formante y voz sintetizada
+stack(
+  sound("bd*4"),
+  sound("dm-snare"),
+  note("e2 e2 g2 a2 b1 d2 e2 e2").sound("dm-bass"),
+  note("c3 e3 g3").sound("choir").gain(0.55),
+  speak("welcome to code vibe")
+)`,
   },
 ];
